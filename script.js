@@ -9,7 +9,7 @@ const projectsData = [
         role: "Project Admin for Winter of Code 2026 | Lead Dev",
         tags: ["React JS", "Vite", "Firebase Auth", "Firestore", "Tailwind CSS"],
         code: "https://github.com/chhavikant03/Civic-Connect.git",
-        demo: null
+        demo: "https://civic-connect-enim.vercel.app/"
     },
     {
         title: "Meeting Ops",
@@ -50,6 +50,14 @@ const projectsData = [
         tags: ["Python", "OpenCV", "MediaPipe"],
         code: "https://github.com/chhavikant03/Air-Canvas.git",
         demo: null
+    },
+    {
+        title: "Research Agent",
+        desc: "An AI-powered research assistant that automates web research, extracts information from online sources, generates structured research reports, and evaluates report quality using a multi-agent workflow.",
+        role: "Python Developer",
+        tags: ["Python", "LangChain", "Streamlit"],
+        code: "https://github.com/chhavikant03/Research-Agent",
+        demo: "https://research-agent-ixmhsdszjh2we5qqqkdvsq.streamlit.app/"
     }
 ];
 
@@ -237,6 +245,76 @@ document.querySelectorAll('.window').forEach(win => {
 });
 
 /* ========================================================================
+   SINGLE LOFI CHILL AUDIO & AUTO-PLAY LOGIC
+   ======================================================================== */
+let isAudioPlaying = false;
+
+function initAutoPlayAudio() {
+    const audio = document.getElementById('bg-audio');
+    if (!audio) return;
+
+    audio.volume = 0.35;
+
+    const playPromise = audio.play();
+
+    if (playPromise !== undefined) {
+        playPromise.then(() => {
+            isAudioPlaying = true;
+            updateAudioUI();
+        }).catch(() => {
+            const startOnInteraction = () => {
+                audio.play().then(() => {
+                    isAudioPlaying = true;
+                    updateAudioUI();
+                });
+                document.removeEventListener('click', startOnInteraction);
+                document.removeEventListener('keydown', startOnInteraction);
+                document.removeEventListener('touchstart', startOnInteraction);
+            };
+
+            document.addEventListener('click', startOnInteraction);
+            document.addEventListener('keydown', startOnInteraction);
+            document.addEventListener('touchstart', startOnInteraction);
+        });
+    }
+}
+
+function toggleAudioPlay() {
+    const audio = document.getElementById('bg-audio');
+    if (!audio) return;
+
+    if (isAudioPlaying) {
+        audio.pause();
+        isAudioPlaying = false;
+    } else {
+        audio.play().then(() => {
+            isAudioPlaying = true;
+        }).catch(err => console.log("Play error:", err));
+    }
+    updateAudioUI();
+}
+
+function toggleAudioMute() {
+    const audio = document.getElementById('bg-audio');
+    if (!audio) return;
+
+    audio.muted = !audio.muted;
+    updateAudioUI();
+}
+
+function updateAudioUI() {
+    const audio = document.getElementById('bg-audio');
+    const playIcon = document.getElementById('audio-play-icon');
+    const muteIcon = document.getElementById('audio-mute-icon');
+    if (!audio || !playIcon || !muteIcon) return;
+
+    playIcon.setAttribute('data-lucide', isAudioPlaying ? 'pause' : 'play');
+    muteIcon.setAttribute('data-lucide', audio.muted ? 'volume-x' : 'volume-2');
+    
+    if (window.lucide) lucide.createIcons();
+}
+
+/* ========================================================================
    PAINT APP LOGIC
    ======================================================================== */
 let paintCanvas, paintCtx, isDrawing = false;
@@ -268,7 +346,7 @@ function clearPaintCanvas() {
 }
 
 /* ========================================================================
-   SNAKE GAME LOGIC (WITH MOBILE TOUCH CONTROLS)
+   SNAKE GAME LOGIC
    ======================================================================== */
 let snakeInterval, snake = [{x: 10, y: 10}], food = {x: 5, y: 5}, dx = 1, dy = 0, score = 0, highScore = 0;
 
@@ -321,7 +399,7 @@ function startSnakeGame() {
 }
 
 /* ========================================================================
-   TIC TAC TOE LOGIC (VS COMPUTER WITH WIN/LOSS/TIE COUNTER)
+   TIC TAC TOE LOGIC
    ======================================================================== */
 let tttBoard = Array(9).fill(null);
 let tttWins = 0, tttLosses = 0, tttTies = 0;
@@ -337,7 +415,6 @@ function resetTicTacToe() {
 function playTTT(idx) {
     if (tttBoard[idx] || tttGameOver) return;
     
-    // Player Move (X)
     tttBoard[idx] = 'X';
     renderTTT();
 
@@ -357,7 +434,6 @@ function playTTT(idx) {
         return;
     }
 
-    // Computer Move (O)
     document.getElementById('ttt-status').innerText = "CPU is thinking...";
     setTimeout(computerMoveTTT, 300);
 }
@@ -429,6 +505,7 @@ function updateClocks() {
 document.addEventListener('DOMContentLoaded', () => {
     renderProjects();
     renderExperience();
+    initAutoPlayAudio();
     if (window.lucide) lucide.createIcons();
     
     setInterval(updateClocks, 1000);

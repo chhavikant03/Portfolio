@@ -19,6 +19,11 @@
 </head>
 <body id="os-body" class="w-screen h-screen os-wallpaper theme-bloom text-slate-100 relative overflow-hidden">
 
+    <!-- HIDDEN AUDIO PLAYER ELEMENT -->
+    <audio id="bg-audio" loop preload="auto">
+        <source src="https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3?filename=lofi-study-112191.mp3" type="audio/mpeg">
+    </audio>
+
     <!-- DESKTOP WORKSPACE GRID -->
     <div id="desktop" class="relative z-10 w-full h-[calc(100vh-48px)] p-6 flex justify-between items-start pointer-events-auto">
         
@@ -141,9 +146,6 @@
                     </h3>
                     <p class="text-xs text-slate-300 leading-relaxed">
                         I bridge technical execution with user empathy. Great products aren't just built on code—they come from understanding user pain points, analyzing performance data, and asking "why" before jumping to solutions.
-                    </p>
-                    <p class="text-xs text-slate-300 leading-relaxed">
-                        As a Project Admin for Winter of Code 2026 and an active open-source contributor (GSSoC '25), I thrive on cross-functional team management, developer documentation, and building tools that eliminate friction.
                     </p>
                 </div>
 
@@ -450,25 +452,39 @@
     </div>
 
     <!-- WINDOWS 11 TASKBAR -->
-    <div class="win11-taskbar fixed bottom-0 left-0 right-0 h-12 z-50 px-4 flex items-center justify-between">
-        <div></div>
-        
-        <div class="flex items-center gap-2">
-            <button onclick="toggleStartMenu()" class="w-9 h-9 rounded-xl hover:bg-white/10 flex items-center justify-center transition text-cyan-400">
+    <!-- WINDOWS 11 TASKBAR -->
+    <div class="win11-taskbar fixed bottom-0 left-0 right-0 h-12 z-50 px-3 md:px-4 flex items-center justify-between gap-2 overflow-hidden">
+        <!-- CENTERED TASKBAR APPS & START MENU -->
+        <div class="flex-1 flex justify-center items-center gap-2">
+            <button onclick="toggleStartMenu()" class="w-9 h-9 rounded-xl hover:bg-white/10 flex items-center justify-center transition text-cyan-400 shrink-0">
                 <i data-lucide="layout-grid" class="w-5 h-5"></i>
             </button>
             <div id="taskbar-apps" class="flex items-center gap-1"></div>
         </div>
 
-        <div class="flex items-center gap-3 text-slate-300 text-xs">
-            <div class="flex items-center gap-2 px-2 py-1 rounded hover:bg-white/5 cursor-pointer">
-                <i data-lucide="wifi" class="w-3.5 h-3.5 text-slate-300"></i>
-                <i data-lucide="volume-2" class="w-3.5 h-3.5 text-slate-300"></i>
+        <!-- RIGHT TRAY UTILITIES & LOFI PLAYER -->
+        <div class="flex items-center gap-2 md:gap-3 text-slate-300 text-xs shrink-0">
+            <!-- RESPONSIVE LOFI CHILL AUDIO CONTROLLER -->
+            <div class="flex items-center gap-2 px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 hover:bg-white/10 transition">
+                <span class="text-[10px] font-semibold text-cyan-400 hidden sm:inline">🎵 Lofi Chill</span>
+                
+                <button onclick="toggleAudioPlay()" id="audio-play-btn" title="Play / Pause Lofi Music" class="text-cyan-400 hover:text-cyan-300 transition flex items-center">
+                    <i data-lucide="pause" id="audio-play-icon" class="w-3.5 h-3.5"></i>
+                </button>
+                
+                <button onclick="toggleAudioMute()" id="audio-mute-btn" title="Mute / Unmute" class="text-slate-300 hover:text-white transition flex items-center">
+                    <i data-lucide="volume-2" id="audio-mute-icon" class="w-3.5 h-3.5"></i>
+                </button>
+            </div>
+
+            <div class="flex items-center gap-2 px-1.5 py-1 rounded hover:bg-white/5 cursor-pointer">
+                <i data-lucide="wifi" class="w-3.5 h-3.5 text-slate-300 hidden sm:inline-block"></i>
                 <i data-lucide="battery-charging" class="w-3.5 h-3.5 text-emerald-400"></i>
             </div>
-            <div class="text-right text-[11px] font-medium border-l border-white/10 pl-3">
+            
+            <div class="text-right text-[11px] font-medium border-l border-white/10 pl-2.5">
                 <div id="sys-clock">12:00 PM</div>
-                <div id="sys-date" class="text-[9px] text-slate-400">11/02/2026</div>
+                <div id="sys-date" class="text-[9px] text-slate-400 hidden sm:block">11/02/2026</div>
             </div>
         </div>
     </div>
