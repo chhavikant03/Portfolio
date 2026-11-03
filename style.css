@@ -85,4 +85,10 @@ body {
         border-radius: 0 !important;
         border: none !important;
     }
+
+    /* Fix scroll clearance for bottom cards on mobile */
+    .win-body {
+        padding-bottom: 5rem !important;
+        touch-action: pan-y;
+    }
 }

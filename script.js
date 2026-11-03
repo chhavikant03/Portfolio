@@ -315,7 +315,7 @@ function updateAudioUI() {
 }
 
 /* ========================================================================
-   PAINT APP LOGIC
+   PAINT APP LOGIC (TOUCH & MOUSE COMPATIBLE)
    ======================================================================== */
 let paintCanvas, paintCtx, isDrawing = false;
 
@@ -327,16 +327,51 @@ function initPaintCanvas() {
     paintCanvas.width = paintCanvas.parentElement.clientWidth;
     paintCanvas.height = paintCanvas.parentElement.clientHeight;
 
-    paintCanvas.onmousedown = (e) => { isDrawing = true; paintCtx.beginPath(); paintCtx.moveTo(e.offsetX, e.offsetY); };
-    paintCanvas.onmousemove = (e) => {
+    function getPos(e) {
+        const rect = paintCanvas.getBoundingClientRect();
+        if (e.touches && e.touches.length > 0) {
+            return {
+                x: e.touches[0].clientX - rect.left,
+                y: e.touches[0].clientY - rect.top
+            };
+        }
+        return {
+            x: e.offsetX,
+            y: e.offsetY
+        };
+    }
+
+    function startDraw(e) {
+        isDrawing = true;
+        const pos = getPos(e);
+        paintCtx.beginPath();
+        paintCtx.moveTo(pos.x, pos.y);
+    }
+
+    function moveDraw(e) {
         if (!isDrawing) return;
+        const pos = getPos(e);
         paintCtx.strokeStyle = document.getElementById('paint-color').value;
         paintCtx.lineWidth = document.getElementById('paint-size').value;
         paintCtx.lineCap = 'round';
-        paintCtx.lineTo(e.offsetX, e.offsetY);
+        paintCtx.lineTo(pos.x, pos.y);
         paintCtx.stroke();
-    };
-    paintCanvas.onmouseup = () => { isDrawing = false; };
+        e.preventDefault(); // Prevents touch drag from scrolling the window
+    }
+
+    function stopDraw() {
+        isDrawing = false;
+    }
+
+    // Mouse Events
+    paintCanvas.onmousedown = startDraw;
+    paintCanvas.onmousemove = moveDraw;
+    paintCanvas.onmouseup = stopDraw;
+
+    // Touch Events for Mobile
+    paintCanvas.addEventListener('touchstart', startDraw, { passive: false });
+    paintCanvas.addEventListener('touchmove', moveDraw, { passive: false });
+    paintCanvas.addEventListener('touchend', stopDraw, { passive: false });
 }
 
 function clearPaintCanvas() {
